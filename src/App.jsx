@@ -1,10 +1,11 @@
-import Navbar from "./components/Navbar"
+import React from 'react'
+import Navbar from './components/Navbar'
 
-function App() {
-
+export default function App() {
   return (
-    <Navbar/>
+    <div>
+      <Navbar/>
+    </div>
   )
 }
 
-export default App

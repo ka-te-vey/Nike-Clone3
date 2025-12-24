@@ -1,14 +1,20 @@
 import React, { useState } from "react";
-import { Search, Heart, ShoppingBag } from "lucide-react";
-import { SiJordan } from "react-icons/si";
-import { SiNike } from "react-icons/si";
+import { Search, Menu, X } from "lucide-react"; /* search */
+import { SiJordan } from "react-icons/si"; /* Jordan */
+import { SiNike } from "react-icons/si"; /* Nike logo */
 import Converse from "../../src/assets/converse-seeklogo.png";
-import { LiaLockSolid } from "react-icons/lia";
-import { PiHeart } from "react-icons/pi";
-import { GiDrippingStar } from "react-icons/gi";
+import { LiaLockSolid } from "react-icons/lia"; /* Lock */
+import { PiHeart } from "react-icons/pi"; /* Heart */
+import { GiDrippingStar } from "react-icons/gi"; /* Star */
+import { BsQuestionCircle } from "react-icons/bs"; /* Question */
+import { LiaBoxSolid } from "react-icons/lia"; /* orders */
+import { PiStorefrontLight } from "react-icons/pi"; /* Find a store */
+import { GoPerson } from "react-icons/go"; /* Person */
 
 export default function Navbar() {
   const [hoveredMenu, setHoveredMenu] = useState(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(null);
 
   const menuData = {
     Men: {
@@ -395,10 +401,14 @@ export default function Navbar() {
     "Sale",
   ];
 
+  const toggleMobileSubmenu = (menu) => {
+    setMobileSubmenuOpen(mobileSubmenuOpen === menu ? null : menu);
+  };
+
   return (
     <div className="relative">
-      {/* Top Bar */}
-      <div className="bg-gray-100 border-b border-gray-200">
+      {/* Top Bar - Hidden on mobile */}
+      <div className="bg-gray-100 border-b border-gray-200 hidden md:block">
         <div className="max-w-360 mx-auto px-10 h-9 flex items-center justify-between text-xs">
           <div className="flex items-center space-x-4">
             <SiJordan className="h-5 w-5" />
@@ -426,15 +436,15 @@ export default function Navbar() {
 
       {/* Main Header */}
       <header className="bg-white border-b border-gray-200">
-        <div className="max-w-360 mx-auto px-10">
+        <div className="max-w-360 mx-auto px-4 md:px-10">
           <div className="flex items-center justify-between h-16">
             {/* Nike Logo */}
             <div className="shrink-0">
-              <SiNike className="h-16 w-16 fill-black" />
+              <SiNike className="h-12 w-12 md:h-16 md:w-16 fill-black" />
             </div>
 
-            {/* Navigation Links */}
-            <nav className="flex space-x-5">
+            {/* Navigation Links - Desktop only */}
+            <nav className="hidden lg:flex space-x-5">
               {navLinks.map((link) => (
                 <div
                   key={link}
@@ -454,8 +464,8 @@ export default function Navbar() {
 
             {/* Right Side Icons */}
             <div className="flex items-center space-x-3">
-              {/* Search Bar */}
-              <div className="flex items-center bg-gray-100 rounded-full px-2 py-2 hover:bg-gray-200 transition-colors">
+              {/* Search Bar - Desktop */}
+              <div className="hidden md:flex items-center bg-gray-100 rounded-full px-2 py-2 hover:bg-gray-200 transition-colors">
                 <Search className="w-5 h-5 text-gray-600 mr-2" />
                 <input
                   type="text"
@@ -464,24 +474,36 @@ export default function Navbar() {
                 />
               </div>
 
+              {/* Mobile Search Icon */}
+              <Search className="w-6 h-6 text-black md:hidden" />
+
               {/* Star icon */}
               <GiDrippingStar className="w-6 h-6" />
 
-              {/* Favorites Icon */}
-              <PiHeart className="w-6 h-6 text-black" />
+              {/* Favorites Icon - Desktop only */}
+              <PiHeart className="w-6 h-6 text-black hidden md:block" />
+
+              {/* Person Icon - Mobile only */}
+              <GoPerson className="w-6 h-6" />
 
               {/* Shopping Bag Icon */}
               <LiaLockSolid className="w-6 h-6 text-black" />
+
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden"
+              >
+                <Menu className="w-6 h-6 text-black" />
+              </button>
             </div>
           </div>
         </div>
 
-        
-
-        {/* Dropdown Menu */}
+        {/* Dropdown Menu - Desktop */}
         {hoveredMenu && menuData[hoveredMenu] && (
           <div
-            className="absolute left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50"
+            className="hidden lg:block absolute left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50"
             onMouseEnter={() => setHoveredMenu(hoveredMenu)}
             onMouseLeave={() => setHoveredMenu(null)}
           >
@@ -538,6 +560,121 @@ export default function Navbar() {
           </div>
         )}
       </header>
+
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute right-0 top-0 h-full w-85 bg-white overflow-y-auto shadow-2xl">
+            {/* Mobile Menu Header */}
+            <div className="flex items-center justify-end px-10 py-5">
+              <button onClick={() => setMobileMenuOpen(false)}>
+                <X className="w-6 h-6 text-black" strokeWidth={1.5} />
+              </button>
+            </div>
+
+            {/* Mobile Menu Content */}
+            <div className="px-10 py-8">
+              {/* Main Navigation */}
+              <nav className="space-y-0 border-b border-gray-200 pb-10">
+                {navLinks.map((link) => (
+                  <div key={link}>
+                    <button
+                      onClick={() => toggleMobileSubmenu(link)}
+                      className="w-full flex items-center justify-between py-2 text-xl text-black hover:text-gray-600"
+                    >
+                      {link}
+                      <svg
+                        className="w-5 h-5"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        strokeWidth={2}
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M9 5l7 7-7 7"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                ))}
+              </nav>
+
+              {/* Brand Links */}
+              <div className="pt-10 space-y-5 pb-10 border-b border-gray-200">
+                <a
+                  href="#"
+                  className="flex items-center space-x-3 text-black hover:text-gray-600"
+                >
+                  <SiJordan className="h-5 w-5" />
+                  <span className="text-base">Jordan</span>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center space-x-3 text-black hover:text-gray-600"
+                >
+                  <img src={Converse} className="h-5 w-5" />
+                  <span className="text-base">Converse</span>
+                </a>
+              </div>
+
+              {/* Nike Member Section */}
+              <div className="pt-10 pb-8">
+                <p className="text-xl text-gray-600 mb-2 leading-relaxed">
+                  Become a Nike Member for the best products, inspiration and
+                  stories in sport.{" "}
+                  <a href="#" className="text-black">
+                    Learn more
+                  </a>
+                </p>
+                <div className="mt-8 mr-4 ">
+                  <button className=" bg-black mr-2 text-white rounded-full py-2 text-lg px-5 font-medium hover:bg-gray-800">
+                    Join Us
+                  </button>
+                  <button className=" border py-2 px-5 border-gray-300 text-black rounded-full text-lg font-medium hover:bg-gray-50">
+                    Sign In
+                  </button>
+                </div>
+              </div>
+
+              {/* Bottom Links */}
+              <div className="space-y-6 pt-4">
+                <a
+                  href="#"
+                  className="flex items-center space-x-3 text-black hover:text-gray-600"
+                >
+                  <BsQuestionCircle className="w-5 h-6" />
+                  <span className="text-base">Help</span>
+                </a>
+
+                <a
+                  href="#"
+                  className="flex items-center space-x-3 text-black hover:text-gray-600"
+                >
+                  <LiaLockSolid className="w-6 h-6" />
+                  <span className="text-base">Bag</span>
+                </a>
+
+                <a
+                  href="#"
+                  className="flex items-center space-x-3 text-black hover:text-gray-600"
+                >
+                  <LiaBoxSolid className="w-6 h-6" />
+                  <span className="text-base">Orders</span>
+                </a>
+                <a
+                  href="#"
+                  className="flex items-center space-x-3 text-black hover:text-gray-600"
+                >
+                  <PiStorefrontLight className="w-6 h-6" />
+                  <span className="text-base">Find a Store</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
