@@ -15,6 +15,8 @@ export default function Navbar() {
   const [hoveredMenu, setHoveredMenu] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSubmenuOpen, setMobileSubmenuOpen] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const hoverTimeoutRef = React.useRef(null);
 
   const menuData = {
     Men: {
@@ -401,16 +403,48 @@ export default function Navbar() {
     "Sale",
   ];
 
+  const popularSearchTerms = [
+    "ja 3",
+    "puffers",
+    "jordan",
+    "jordan 4",
+    "air max",
+    "socks",
+    "air forces",
+    "basketball shoes",
+  ];
+
   const toggleMobileSubmenu = (menu) => {
     setMobileSubmenuOpen(mobileSubmenuOpen === menu ? null : menu);
   };
+
+  const handleMouseEnter = (menu) => {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+    }
+    setHoveredMenu(menu);
+  };
+
+  const handleMouseLeave = () => {
+    hoverTimeoutRef.current = setTimeout(() => {
+      setHoveredMenu(null);
+    }, 50);
+  };
+
+  React.useEffect(() => {
+    return () => {
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+      }
+    };
+  }, []);
 
   return (
     <div className="relative">
       {/* Top Bar - Hidden on mobile */}
       <div className="bg-gray-100 border-b border-gray-200 hidden md:block">
         <div className="max-w-360 mx-auto px-10 h-9 flex items-center justify-between text-xs">
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-8">
             <SiJordan className="h-5 w-5" />
             <img src={Converse} className="h-5 w-5" />
           </div>
@@ -449,8 +483,8 @@ export default function Navbar() {
                 <div
                   key={link}
                   className="relative"
-                  onMouseEnter={() => setHoveredMenu(link)}
-                  onMouseLeave={() => setHoveredMenu(null)}
+                  onMouseEnter={() => handleMouseEnter(link)}
+                  onMouseLeave={handleMouseLeave}
                 >
                   <a
                     href="#"
@@ -463,28 +497,31 @@ export default function Navbar() {
             </nav>
 
             {/* Right Side Icons */}
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center space-x-3 md:space-x-4">
               {/* Search Bar - Desktop */}
-              <div className="hidden md:flex items-center bg-gray-100 rounded-full px-2 py-2 hover:bg-gray-200 transition-colors">
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="hidden md:flex items-center bg-gray-100 rounded-full px-4 py-2 hover:bg-gray-200 transition-colors"
+              >
                 <Search className="w-5 h-5 text-gray-600 mr-2" />
-                <input
-                  type="text"
-                  placeholder="Search"
-                  className="bg-transparent outline-none text-sm text-gray-700 placeholder-gray-500 w-30"
-                />
-              </div>
+                <span className="bg-transparent text-sm text-gray-500">
+                  Search
+                </span>
+              </button>
 
               {/* Mobile Search Icon */}
-              <Search className="w-6 h-6 text-black md:hidden" />
+              <button onClick={() => setSearchOpen(true)} className="md:hidden">
+                <Search className="w-6 h-6 text-black" />
+              </button>
 
               {/* Star icon */}
-              <GiDrippingStar className="w-6 h-6" />
+              <GiDrippingStar className="w-6 h-6 text-black" />
 
-              {/* Favorites Icon - Desktop only */}
+              {/* Heart Icon */}
               <PiHeart className="w-6 h-6 text-black hidden md:block" />
 
               {/* Person Icon - Mobile only */}
-              <GoPerson className="w-6 h-6" />
+              <GoPerson className="w-6 h-6 text-black md:hidden" />
 
               {/* Shopping Bag Icon */}
               <LiaLockSolid className="w-6 h-6 text-black" />
@@ -504,8 +541,8 @@ export default function Navbar() {
         {hoveredMenu && menuData[hoveredMenu] && (
           <div
             className="hidden lg:block absolute left-0 right-0 bg-white border-t border-gray-200 shadow-lg z-50"
-            onMouseEnter={() => setHoveredMenu(hoveredMenu)}
-            onMouseLeave={() => setHoveredMenu(null)}
+            onMouseEnter={() => handleMouseEnter(hoveredMenu)}
+            onMouseLeave={handleMouseLeave}
           >
             <div className="max-w-360 mx-auto px-10 py-12">
               <div
@@ -560,6 +597,50 @@ export default function Navbar() {
           </div>
         )}
       </header>
+
+      {/* Search Overlay */}
+      {searchOpen && (
+        <div className="fixed inset-0 bg-white z-50">
+          <div className="max-w-7xl mx-auto">
+            {/* Search Header */}
+            <div className="flex items-center px-4 md:px-10 py-4 border-b border-gray-200">
+              <SiNike className="h-12 w-12 md:h-16 md:w-16 fill-black mr-4" />
+              <div className="flex-1 flex items-center bg-gray-100 rounded-full px-4 py-3">
+                <Search className="w-5 h-5 text-gray-600 mr-3" />
+                <input
+                  type="text"
+                  placeholder="Search"
+                  autoFocus
+                  className="flex-1 bg-transparent outline-none text-base text-gray-700 placeholder-gray-500"
+                />
+              </div>
+              <button
+                onClick={() => setSearchOpen(false)}
+                className="ml-4 text-base text-gray-800 hover:text-gray-600"
+              >
+                Cancel
+              </button>
+            </div>
+
+            {/* Popular Search Terms */}
+            <div className="px-4 md:px-10 py-8">
+              <h3 className="text-base text-gray-500 mb-6">
+                Popular Search Terms
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {popularSearchTerms.map((term, idx) => (
+                  <button
+                    key={idx}
+                    className="px-5 py-2 bg-white border border-gray-200 rounded-full text-sm text-black hover:border-gray-400 transition-colors"
+                  >
+                    {term}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
