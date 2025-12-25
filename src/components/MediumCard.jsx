@@ -28,10 +28,10 @@ const Card = ({ image, title }) => {
         <img
           src={image}
           alt={title}
-          className="w-full h-full object-contain"
+          className="w-18 h-full object-contain"
         />
       </div>
-      <p className="text-sm text-center text-gray-900 font-medium leading-tight whitespace-pre-line">{title}</p>
+      <p className="text-xs text-center text-gray-900 font-bold leading-tight whitespace-pre-line">{title}</p>
     </div>
   );
 };
@@ -59,7 +59,7 @@ export default function MediumCard() {
   return (
     <div className="max-w-full mx-auto py-12">
       {/* Three Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 px-90 mb-12">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 px-10 mb-12">
         {/* First Image Section - Football */}
         <div className="relative overflow-hidden group">
           <img
@@ -104,27 +104,27 @@ export default function MediumCard() {
       </div>
 
       {/* Spotlight Section */}
-      <div className="text-center mt-16 mb-12">
-        <h2 className="text-6xl font-bold text-black mb-3" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
+      <div className="text-center mt-16 mb-6">
+        <h2 className="text-7xl font-extrabold text-black mb-3" style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}>
           SPOTLIGHT
         </h2>
-        <p className="text-base text-gray-700">
+        <p className="text-base text-md font-medium text-gray-700">
           Classic silhouettes and cutting-edge innovation to build your game from the ground up.
         </p>
       </div>
 
       {/* Small Cards Section */}
       <div className="w-full bg-white py-20">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto px-20">
           {/* First Row - 8 items */}
-          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-8 mb-8">
+          <div className="grid grid-cols-4 px-12 sm:grid-cols-6 md:grid-cols-8 gap-8 mb-10">
             {CardData.slice(0, 8).map((card, index) => (
               <Card key={index} image={card.image} title={card.title} />
             ))}
           </div>
 
           {/* Second Row - 8 items */}
-          <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-8">
+          <div className="grid grid-cols-4 px-12 sm:grid-cols-6 md:grid-cols-8 gap-8">
             {CardData.slice(8, 16).map((card, index) => (
               <Card key={index + 8} image={card.image} title={card.title} />
             ))}
