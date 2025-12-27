@@ -1,10 +1,10 @@
 import React from 'react'
-import Navbar from './Navbar'
+import HeroSection from './components/HeroSection.jsx'
 
 export default function App() {
   return (
     <div>
-      <Navbar/>
+      <HeroSection />
     </div>
   )
 }
