@@ -1,7 +1,7 @@
 import React, { useState, useRef } from "react";
-import Vdo1 from "../../src/assets/video1.mp4";
-import Vdo2 from "../../src/assets/video2.mp4";
-import Vdo3 from "../../src/assets/video3.mp4";
+import Vdo1 from "../../src/assets/vdo/video1.mp4";
+import Vdo2 from "../../src/assets/vdo/video2.mp4";
+import Vdo3 from "../../src/assets/vdo/video3.mp4";
 import Image1 from "../../src/assets/big-cards/nike-just-do-it1.jpg";
 import Image2 from "../../src/assets/big-cards/nike-just-do-it2.jpg";
 import { FaPause } from "react-icons/fa6";
