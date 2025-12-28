@@ -1,5 +1,5 @@
 import React from 'react'
-import Navbar from './Navbar'
+import Navbar from './components/Navbar'
 
 export default function App() {
   return (
@@ -8,3 +8,4 @@ export default function App() {
     </div>
   )
 }
+
