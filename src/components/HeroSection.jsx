@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Vdo1 from "../../src/assets/vdo/video1.mp4";
 import Vdo2 from "../../src/assets/vdo/video2.mp4";
 import Vdo3 from "../../src/assets/vdo/video3.mp4";
@@ -33,7 +33,19 @@ export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
   const [showAll, setShowAll] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const videoRef = useRef(null);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 430);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const videos = [Vdo1, Vdo2, Vdo3];
 
@@ -82,7 +94,7 @@ export default function HeroSection() {
   return (
     <div className="max-w-full">
       {/* Video Slideshow Section */}
-      <div className="relative w-full h-screen bg-black">
+      <div className="relative w-full h-screen bg-black" style={isMobile ? { height: '100vh', minHeight: '100vh' } : {}}>
         <video
           ref={videoRef}
           src={videos[currentSlide]}
@@ -94,17 +106,57 @@ export default function HeroSection() {
           disablePictureInPicture
           className="w-full h-full object-cover"
           onContextMenu={(e) => e.preventDefault()}
+          style={isMobile ? { height: '100vh', width: '100vw', objectFit: 'cover' } : {}}
         />
 
         {/* Overlay Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
-          <h1 className="text-6xl font-black mb-4">BAD LUKA! NICE SHOES.</h1>
-          <p className="text-lg mb-6">Luka 5. 360° Control. Full-Length Zoom.</p>
-          <div className="flex gap-4">
-            <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200">
-              Shop
+          <h1 
+            className="text-6xl font-black mb-4"
+            style={isMobile ? {
+              fontSize: '2.75rem',
+              lineHeight: '3rem',
+              padding: '0 2rem',
+              textAlign: 'center',
+              fontWeight: '900',
+              letterSpacing: '-0.02em',
+              marginBottom: '1rem'
+            } : {}}
+          >
+            BAD LUKA! NICE SHOES.
+          </h1>
+          <p 
+            className="text-lg mb-6"
+            style={isMobile ? {
+              fontSize: '1rem',
+              textAlign: 'center',
+              padding: '0 2rem',
+              marginBottom: '2rem',
+              fontWeight: '400'
+            } : {}}
+          >
+            Luka 5. 360° Control. Full-Length Zoom.
+          </p>
+          <div 
+            className="flex gap-4"
+            style={isMobile ? {
+              flexDirection: 'row',
+              gap: '1rem',
+              justifyContent: 'center',
+              padding: '0 2rem',
+              width: '100%'
+            } : {}}
+          >
+            <button 
+              className="bg-white text-black px-4 py-2 rounded-full font-semibold hover:bg-gray-200"
+              style={isMobile ? { fontSize: '1rem', padding: '0.875rem 2rem' } : {}}
+            >
+              Get Notified
             </button>
-            <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 flex items-center gap-2">
+            <button 
+              className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 flex items-center gap-2"
+              style={isMobile ? { fontSize: '1rem', padding: '0.875rem 2rem' } : {}}
+            >
               Watch 
               <FaPlay/>
             </button>
@@ -112,7 +164,10 @@ export default function HeroSection() {
         </div>
 
         {/* Slide Indicators */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2">
+        <div 
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2"
+          style={isMobile ? { bottom: '5.5rem', zIndex: 10 } : {}}
+        >
           {videos.map((_, index) => (
             <button
               key={index}
@@ -125,101 +180,224 @@ export default function HeroSection() {
         </div>
 
         {/* Controls */}
-        <div className="absolute bottom-8 right-8 flex gap-3">
+        <div 
+          className="absolute bottom-8 right-8 flex gap-3"
+          style={isMobile ? {
+            bottom: '2rem',
+            right: '2rem',
+            left: 'auto',
+            gap: '0.75rem',
+            zIndex: 10
+          } : {}}
+        >
           <button
             onClick={handlePlayPause}
             className="bg-white/10 border-2 border-white hover:bg-white/20 text-white w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+            style={isMobile ? {
+              width: '3.5rem',
+              height: '3.5rem',
+              background: 'rgba(255, 255, 255, 0.2)',
+              backdropFilter: 'blur(10px)',
+              border: '2px solid rgba(255, 255, 255, 0.3)'
+            } : {}}
           >
             {isPlaying ? <FaPause className="w-4 h-4"/> : <FaPlay className="w-4 h-4"/>}
           </button>
-          <button
-            onClick={handlePrevSlide}
-            className="bg-white/80 hover:bg-white text-black w-12 h-12 rounded-full flex items-center justify-center transition-colors"
-          >
-            <GrPrevious/>
-          </button>
-          <button
-            onClick={handleNextSlide}
-            className="bg-white/80 hover:bg-white text-black w-12 h-12 rounded-full flex items-center justify-center transition-colors"
-          >
-            <GrNext/>
-          </button>
+          {!isMobile && (
+            <>
+              <button
+                onClick={handlePrevSlide}
+                className="bg-white/80 hover:bg-white text-black w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+              >
+                <GrPrevious/>
+              </button>
+              <button
+                onClick={handleNextSlide}
+                className="bg-white/80 hover:bg-white text-black w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+              >
+                <GrNext/>
+              </button>
+            </>
+          )}
         </div>
       </div>
 
       {/* Images Grid Section */}
       <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-0">
         {/* First Image Section */}
-        <div className="relative overflow-hidden group h-96 md:h-screen">
+        <div 
+          className="relative overflow-hidden group h-96 md:h-screen"
+          style={isMobile ? { height: '100vh', minHeight: '100vh', width: '100vw' } : {}}
+        >
           <img
             src={Image1}
             alt="New Year"
             className="w-full h-full object-cover"
+            style={isMobile ? { width: '100%', height: '100%', objectFit: 'cover' } : {}}
           />
-          <div className="absolute bottom-0 left-0 right-0 p-8 bg-linear-to-t from-black/70 to-transparent">
-            <p className="text-white font-semibold text-lg mb-2">New Year</p>
-            <h2 className="text-white text-4xl font-bold mb-4">Conquer the Court</h2>
-            <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors">
+          <div 
+            className="absolute bottom-0 left-0 right-0 p-8 bg-linear-to-t from-black/70 to-transparent"
+            style={isMobile ? { padding: '2rem' } : {}}
+          >
+            <p 
+              className="text-white font-semibold text-lg mb-2"
+              style={isMobile ? { fontSize: '0.95rem', marginBottom: '0.5rem' } : {}}
+            >
+              Jutta Leerdam in NikeSKIMS
+            </p>
+            <h2 
+              className="text-white text-4xl font-bold mb-4"
+              style={isMobile ? { fontSize: '2.25rem', lineHeight: '2.5rem', marginBottom: '1.25rem', fontWeight: '700' } : {}}
+            >
+              Jutta's Picks
+            </h2>
+            <button 
+              className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors"
+              style={isMobile ? { padding: '0.75rem 2rem', fontSize: '0.95rem' } : {}}
+            >
               Shop
             </button>
           </div>
         </div>
 
         {/* Second Image Section */}
-        <div className="relative overflow-hidden group h-96 md:h-screen">
+        <div 
+          className="relative overflow-hidden group h-96 md:h-screen"
+          style={isMobile ? { height: '100vh', minHeight: '100vh', width: '100vw' } : {}}
+        >
           <img
             src={Image2}
             alt="Nike Tech Fleece"
             className="w-full h-full object-cover"
+            style={isMobile ? { width: '100%', height: '100%', objectFit: 'cover' } : {}}
           />
-          <div className="absolute bottom-0 left-0 right-0 p-8 bg-linear-to-t from-black/70 to-transparent">
-            <p className="text-white font-semibold text-lg mb-2">Nike Tech Fleece</p>
-            <h2 className="text-white text-4xl font-bold mb-4">Armor Made for City Movement</h2>
-            <button className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors">
+          <div 
+            className="absolute bottom-0 left-0 right-0 p-8 bg-linear-to-t from-black/70 to-transparent"
+            style={isMobile ? { padding: '2rem' } : {}}
+          >
+            <p 
+              className="text-white font-semibold text-lg mb-2"
+              style={isMobile ? { fontSize: '0.95rem', marginBottom: '0.5rem' } : {}}
+            >
+              NBA 2025-26 City Edition
+            </p>
+            <h2 
+              className="text-white text-4xl font-bold mb-4"
+              style={isMobile ? { fontSize: '2.25rem', lineHeight: '2.5rem', marginBottom: '1.25rem', fontWeight: '700' } : {}}
+            >
+              Every Jersey Tells A Story
+            </h2>
+            <button 
+              className="bg-white text-black px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors"
+              style={isMobile ? { padding: '0.75rem 2rem', fontSize: '0.95rem' } : {}}
+            >
               Shop
             </button>
           </div>
         </div>
       </div>
 
-      <div className="w-full grid grid-cols-1 mt-12 px-10 md:grid-cols-3 gap-3">
+      <div 
+        className="w-full grid grid-cols-1 mt-12 px-10 md:grid-cols-3 gap-3"
+        style={isMobile ? {
+          display: 'flex',
+          overflowX: 'auto',
+          scrollSnapType: 'x mandatory',
+          WebkitOverflowScrolling: 'touch',
+          scrollbarWidth: 'none',
+          marginTop: '3rem',
+          padding: '0 2rem',
+          gap: '1rem'
+        } : {}}
+      >
         {/* Image 3 - Football */}
-        <div className="relative overflow-hidden group h-screen">
+        <div 
+          className="relative overflow-hidden group h-screen"
+          style={isMobile ? { 
+            minWidth: 'calc(60% - 0.5rem)', 
+            width: 'calc(60% - 0.5rem)', 
+            scrollSnapAlign: 'start', 
+            flex: '0 0 calc(60% - 0.5rem)',
+            display: 'flex',
+            flexDirection: 'column'
+          } : {}}
+        >
           <img
             src={Image3}
             alt="Football"
-            className="w-full h-full object-cover"
+            className="w-auto h-auto object-cover"
+            style={isMobile ? { width: '100%', height: 'auto', objectFit: 'cover', aspectRatio: '3/4' } : {}}
           />
-          <div className="absolute bottom-8 left-8">
-            <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-sm">
+          <div 
+            className="absolute bottom-45 left-8"
+            style={isMobile ? { position: 'static', marginTop: '1rem', display: 'flex', justifyContent: 'center' } : {}}
+          >
+            <button 
+              className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-sm"
+              style={isMobile ? { padding: '0.75rem 1.75rem', fontSize: '0.9rem', border: 'none', background: 'white', color: 'black' } : {}}
+            >
               Shop Football
             </button>
           </div>
         </div>
 
         {/* Image 4 - Nike SKIMS */}
-        <div className="relative overflow-hidden group h-screen">
+        <div 
+          className="relative overflow-hidden group h-screen"
+          style={isMobile ? { 
+            minWidth: 'calc(60% - 0.5rem)', 
+            width: 'calc(60% - 0.5rem)', 
+            scrollSnapAlign: 'start', 
+            flex: '0 0 calc(60% - 0.5rem)',
+            display: 'flex',
+            flexDirection: 'column'
+          } : {}}
+        >
           <img
             src={Image4}
-            alt="Nike SKIMS"
-            className="w-full h-full object-cover"
+            alt="Soccer"
+            className="w-auto h-auto object-cover"
+            style={isMobile ? { width: '100%', height: 'auto', objectFit: 'cover', aspectRatio: '3/4' } : {}}
           />
-          <div className="absolute bottom-8 left-8">
-            <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-sm">
-              Shop Nike SKIMS
+          <div 
+            className="absolute bottom-45 left-8"
+            style={isMobile ? { position: 'static', marginTop: '1rem', display: 'flex', justifyContent: 'center' } : {}}
+          >
+            <button 
+              className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-sm"
+              style={isMobile ? { padding: '0.75rem 1.75rem', fontSize: '0.9rem', borderRadius: '1.5rem', border: 'none', background: 'white', color: 'black' } : {}}
+            >
+              Shop Soccer
             </button>
           </div>
         </div>
 
         {/* Image 5 - Basketball */}
-        <div className="relative overflow-hidden group h-screen">
+        <div 
+          className="relative overflow-hidden group h-screen"
+          style={isMobile ? { 
+            minWidth: 'calc(60% - 0.5rem)', 
+            width: 'calc(60% - 0.5rem)', 
+            scrollSnapAlign: 'start', 
+            flex: '0 0 calc(60% - 0.5rem)',
+            display: 'flex',
+            flexDirection: 'column'
+          } : {}}
+        >
           <img
             src={Image5}
             alt="Basketball"
-            className="w-full h-full object-cover"
+            className="w-auto h-auto object-cover"
+            style={isMobile ? { width: '100%', height: 'auto', objectFit: 'cover', aspectRatio: '3/4' } : {}}
           />
-          <div className="absolute bottom-8 left-8">
-            <button className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-sm">
+          <div 
+            className="absolute bottom-45 left-8"
+            style={isMobile ? { position: 'static', marginTop: '1rem', display: 'flex', justifyContent: 'center' } : {}}
+          >
+            <button 
+              className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-sm"
+              style={isMobile ? { padding: '0.75rem 1.75rem', fontSize: '0.9rem', borderRadius: '1.5rem', border: 'none', background: 'white', color: 'black' } : {}}
+            >
               Shop Basketball
             </button>
           </div>
@@ -227,51 +405,119 @@ export default function HeroSection() {
       </div>
 
       {/* Spotlight Section */}
-      <div className="w-full bg-white py-16">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className={`text-center mb-12 spotlight-header ${showAll ? 'spotlight-header-hidden' : ''}`}>
-            <h2 className="text-5xl font-black mb-3">SPOTLIGHT</h2>
-            <p className="text-sm text-gray-600">Classic silhouettes and cutting-edge innovation to build your game from the ground up.</p>
+      <div className="w-full bg-white" style={isMobile ? { marginTop: '-16rem' } : {}}>
+        <div 
+          className="max-w-7xl mx-auto px-32"
+          style={isMobile ? { paddingLeft: '1.5rem', paddingRight: '1.5rem' } : {}}
+        >
+          <div className={`text-center mb-12 ${showAll ? '' : ''}`} style={isMobile && showAll ? { display: 'none' } : {}}>
+            <h2 
+              className="text-7xl font-black mb-3"
+              style={isMobile ? { fontSize: '3rem', marginBottom: '1rem' } : {}}
+            >
+              SPOTLIGHT
+            </h2>
+            <p 
+              className="text-md font-medium text-black"
+              style={isMobile ? { fontSize: '0.875rem', padding: '0 1rem' } : {}}
+            >
+              Classic silhouettes and cutting-edge innovation to build your game from the ground up.
+            </p>
           </div>
 
           {/* Items Grid - Combined */}
-          <div className={`spotlight-grid grid grid-cols-4 md:grid-cols-8 gap-4 mb-8 ${showAll ? 'show-all' : ''}`}>
+          <div 
+            className={`grid grid-cols-4 md:grid-cols-8 gap-4 mb-8`}
+            style={isMobile ? {
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '2rem 1rem',
+              padding: showAll ? '4rem 0 2rem 0' : '0',
+              marginBottom: '2rem'
+            } : {}}
+          >
             {smallCards.map((card, index) => (
               <div 
                 key={index} 
-                className={`spotlight-item flex flex-col items-center cursor-pointer ${index >= 6 ? 'hidden-initially' : ''}`}
+                className="flex flex-col items-center cursor-pointer"
+                style={isMobile && !showAll && index >= 6 ? { display: 'none' } : {}}
               >
-                <div className="spotlight-image-container w-16 h-16 mb-3 flex items-center justify-center">
+                <div 
+                  className="mt-8 w-16 h-14 mb-3 flex items-center justify-center"
+                  style={isMobile ? { width: '85px', height: '85px', marginTop: 0, marginBottom: '0.75rem' } : {}}
+                >
                   <img
                     src={card.image}
                     alt={card.title}
                     className="w-full h-full object-contain"
                   />
                 </div>
-                <p className="spotlight-title text-sm text-center text-gray-900 font-medium">{card.title}</p>
+                <p 
+                  className="text-sm text-center text-gray-900 font-medium"
+                  style={isMobile ? { fontSize: '0.8rem', fontWeight: '600', lineHeight: '1.2' } : {}}
+                >
+                  {card.title}
+                </p>
               </div>
             ))}
           </div>
 
           {/* See All Button */}
-          <div className={`see-all-container flex justify-center mt-8 ${showAll ? 'see-all-expanded' : ''}`}>
-            <button 
-              onClick={handleToggleShowAll}
-              onTouchStart={(e) => {
-                e.currentTarget.style.transform = 'scale(0.95)';
+          {isMobile && (
+            <div 
+              className="flex justify-center mt-8"
+              style={showAll ? {
+                position: 'fixed',
+                top: '1rem',
+                right: '1rem',
+                marginTop: 0,
+                marginBottom: 0,
+                zIndex: 9999
+              } : {
+                marginTop: '1.5rem',
+                marginBottom: '3rem'
               }}
-              onTouchEnd={(e) => {
-                e.currentTarget.style.transform = 'scale(1)';
-              }}
-              className="see-all-btn bg-white border-2 border-black text-black px-6 py-2 rounded-full font-semibold hover:bg-black hover:text-white transition-all text-sm"
             >
-              {showAll ? '✕' : 'See All ↓'}
-            </button>
-          </div>
+              <button 
+                onClick={handleToggleShowAll}
+                onTouchStart={(e) => {
+                  e.currentTarget.style.transform = 'scale(0.95)';
+                }}
+                onTouchEnd={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)';
+                }}
+                className="bg-white border-2 border-black text-black px-6 py-2 rounded-full font-semibold hover:bg-black hover:text-white transition-all text-sm"
+                style={showAll ? {
+                  width: '3.5rem',
+                  height: '3.5rem',
+                  padding: 0,
+                  borderRadius: '50%',
+                  fontSize: '1.5rem',
+                  lineHeight: 1,
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.25)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
+                } : {
+                  minHeight: '44px',
+                  touchAction: 'manipulation',
+                  userSelect: 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                {showAll ? '✕' : 'See All ↓'}
+              </button>
+            </div>
+          )}
         </div>
         <div className="w-full">
-          <SiNike className="mx-auto mt-20 w-20 h-20 text-black"/>
-          <div className="flex justify-center gap-6 mt-6 mb-6 text-sm text-gray-600">
+          <SiNike 
+            className="mx-auto mt-20 w-20 h-20 text-black"
+            style={isMobile ? { marginTop: '3rem', width: '4rem', height: '4rem' } : {}}
+          />
+          <div 
+            className="flex justify-center gap-6 mt-6 mb-6 text-sm text-gray-600"
+            style={isMobile ? { flexWrap: 'wrap', gap: '1rem', fontSize: '0.75rem' } : {}}
+          >
             <p className="cursor-pointer hover:text-gray-900">Find a Store</p>
             <p className="cursor-pointer hover:text-gray-900">Help</p>
             <p className="cursor-pointer hover:text-gray-900">Join Us</p>
@@ -279,152 +525,6 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-
-      {/* RESPONSIVE CODE FOR 430PX (MOBILE) */}
-      <style jsx>{`
-        @media (max-width: 430px) {
-          /* Video Section */
-          .absolute.inset-0 h1 {
-            font-size: 2.25rem;
-            line-height: 2.5rem;
-            padding: 0 1rem;
-            text-align: center;
-            font-weight: 900;
-          }
-          
-          .absolute.inset-0 p {
-            font-size: 0.875rem;
-            text-align: center;
-            padding: 0 1rem;
-          }
-
-          .absolute.bottom-8.right-8 button:not(:first-child) {
-            display: none;
-          }
-
-          /* Two-column grid */
-          .grid.md\\:grid-cols-2 {
-            grid-template-columns: 1fr;
-          }
-
-          .grid.md\\:grid-cols-2 > div {
-            height: 100vh;
-          }
-
-          /* Three-image grid - Horizontal scroll */
-          .grid.mt-12.md\\:grid-cols-3 {
-            display: flex;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            margin-top: 0;
-            padding: 0;
-            gap: 0;
-          }
-
-          .grid.mt-12.md\\:grid-cols-3::-webkit-scrollbar {
-            display: none;
-          }
-
-          .grid.mt-12.md\\:grid-cols-3 > div {
-            min-width: 100%;
-            scroll-snap-align: start;
-          }
-
-          /* Spotlight section - 3 columns on mobile with better spacing */
-          .spotlight-grid {
-            grid-template-columns: repeat(3, 1fr) !important;
-            row-gap: 4rem !important;
-            column-gap: 1rem !important;
-            padding: 0 1.5rem !important;
-            margin-bottom: 0 !important;
-          }
-
-          /* Hide items after 6th by default */
-          .spotlight-item.hidden-initially {
-            display: none !important;
-          }
-
-          /* Show all items when expanded */
-          .spotlight-grid.show-all .spotlight-item {
-            display: flex !important;
-          }
-
-          /* MUCH LARGER images on mobile to match sample */
-          .spotlight-image-container {
-            width: 100px !important;
-            height: 100px !important;
-            margin-bottom: 0.75rem !important;
-          }
-
-          /* Larger, bolder text */
-          .spotlight-title {
-            font-size: 0.875rem !important;
-            font-weight: 600 !important;
-            line-height: 1.2 !important;
-          }
-
-          /* Hide title and description when expanded */
-          .spotlight-header-hidden {
-            display: none !important;
-          }
-
-          /* Button container positioning */
-          .see-all-container {
-            margin-top: 3rem !important;
-          }
-
-          /* Position close button at top right when expanded */
-          .see-all-expanded {
-            position: fixed !important;
-            top: 1rem;
-            right: 1rem;
-            margin-top: 0 !important;
-            z-index: 9999;
-          }
-
-          .see-all-expanded .see-all-btn {
-            width: 48px !important;
-            height: 48px !important;
-            padding: 0 !important;
-            border-radius: 50% !important;
-            font-size: 1.5rem !important;
-            line-height: 1 !important;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: center !important;
-          }
-
-          /* Ensure button is VERY touchable */
-          .see-all-btn {
-            min-height: 48px !important;
-            min-width: 120px !important;
-            touch-action: manipulation !important;
-            -webkit-tap-highlight-color: rgba(0,0,0,0.1) !important;
-            user-select: none !important;
-            cursor: pointer !important;
-            transition: all 0.2s ease !important;
-          }
-
-          .see-all-btn:active {
-            transform: scale(0.95) !important;
-          }
-
-          /* Add padding when expanded for better scrolling */
-          .spotlight-grid.show-all {
-            padding-top: 4rem !important;
-            padding-bottom: 2rem !important;
-          }
-        }
-
-        @media (min-width: 431px) {
-          .see-all-container {
-            display: none;
-          }
-        }
-      `}</style>
     </div>
   );
 }
