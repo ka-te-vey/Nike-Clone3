@@ -333,7 +333,7 @@ export default function HeroSection() {
             style={isMobile ? { position: 'static', marginTop: '1rem', display: 'flex', justifyContent: 'center' } : {}}
           >
             <button 
-              className="bg-white text-black px-8 py-3 rounded-full font-semibold hover:bg-gray-200 transition-colors text-sm"
+              className="bg-white text-black px-8 py-3 rounded-ful font-semibold hover:bg-gray-200 transition-colors text-sm"
               style={isMobile ? { padding: '0.75rem 1.75rem', fontSize: '0.9rem', border: 'none', background: 'white', color: 'black' } : {}}
             >
               Shop Football
