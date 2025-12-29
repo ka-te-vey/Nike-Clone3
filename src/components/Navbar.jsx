@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useState } from "react";
 import { Search, Menu, X } from "lucide-react"; /* search */
 import { SiJordan } from "react-icons/si"; /* Jordan */
@@ -524,7 +525,9 @@ export default function Navbar() {
               <GoPerson className="w-6 h-6 text-black md:hidden" />
 
               {/* Shopping Bag Icon */}
-              <LiaLockSolid className="w-6 h-6 text-black" />
+              <Link to="/cart">
+                <LiaLockSolid className="w-6 h-6 text-black" />
+              </Link>
 
               {/* Mobile Menu Button */}
               <button
@@ -729,13 +732,13 @@ export default function Navbar() {
                   <span className="text-base">Help</span>
                 </a>
 
-                <a
-                  href="#"
+                <Link
+                  to="/cart"
                   className="flex items-center space-x-3 text-black hover:text-gray-600"
                 >
                   <LiaLockSolid className="w-6 h-6" />
                   <span className="text-base">Bag</span>
-                </a>
+                </Link>
 
                 <a
                   href="#"
